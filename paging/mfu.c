@@ -6,7 +6,7 @@ int main(void)
 {
     const int pages[LENGTH] = {12, 15, 12, 18, 6, 8, 11, 12, 19, 12, 6, 8, 12, 15, 19, 8};
     int frames[LENGTH], n, faults = 0;
-    int count[LENGTH] = {0};
+    int count[LENGTH] = {0}, loaded[LENGTH] = {0};
 
     printf("Enter number of frames: ");
     if (scanf("%d", &n) != 1 || n < 1 || n > LENGTH)
@@ -31,11 +31,13 @@ int main(void)
                     slot = j;
                     break;
                 }
-                if (count[j] > count[slot])
+                if (count[j] > count[slot] ||
+                    (count[j] == count[slot] && loaded[j] < loaded[slot]))
                     slot = j;
             }
             frames[slot] = pages[i];
             count[slot] = 0;
+            loaded[slot] = i;
         }
         count[slot]++;
 

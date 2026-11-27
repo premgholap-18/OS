@@ -33,8 +33,10 @@ int main(void)
             hand = (hand + 1) % n;
             frames[slot] = pages[i];
 
+            used[slot] = 0;
+        } else {
+            used[slot] = 1;
         }
-        used[slot] = 1;
 
         printf("%4d  ", pages[i]);
         for (int j = 0; j < n; j++) {

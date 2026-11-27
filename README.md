@@ -32,27 +32,33 @@ Round Robin practice input:
 
 Set A uses the matrices from the lab book. Enter `3 3 2` for Available.
 
-For Set B, enter the process and resource counts, Allocation matrix, Max matrix, Available vector, process number and request vector. Enter `-1` at the process prompt to check safety without making a request.
+Set B follows the lab book's seven-option menu. This sample uses the lab book's matrices with Available `3 3 2` and a request of `1 0 2` by P1:
 
 ```text
 5 3
+1
 0 1 0
 2 0 0
 3 0 2
 2 1 1
 0 0 2
+2
 7 5 3
 3 2 2
 9 0 2
 2 2 2
 4 3 3
+3
+4
 3 3 2
-1
-1 0 2
+5
+6
+1 1 0 2
+7
 ```
 
 Expected result: the request is granted and the safe sequence is P1 P3 P4 P0 P2.
 
 ## Page replacement
 
-Enter the number of memory frames, such as `3`. Each file uses the reference string from its set in the lab book. It prints the frames after each reference and the total number of faults. MFU and LFU count references since a page entered its current frame, with ties resolved by frame order.
+Enter the number of memory frames, such as `3`. Each file uses the reference string from its set in the lab book. It prints the frames after each reference and the total number of faults. MFU and LFU count references since a page entered its current frame, with ties resolved by the earliest load time. Second Chance gives a frame a second chance after a hit.
