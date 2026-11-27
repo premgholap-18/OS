@@ -1,0 +1,58 @@
+# OS Practical Programs
+
+Every C file compiles and runs on its own. For example:
+
+```sh
+gcc -std=c11 -Wall -Wextra cpu/round_robin.c -o rr
+./rr
+```
+
+| Lab assignment | Folder | Programs |
+|---|---|---|
+| 2. CPU scheduling | `cpu/` | FCFS, non-preemptive SJF, preemptive SJF (SRTF), non-preemptive priority, preemptive priority, Round Robin |
+| 3. Banker's algorithm | `bankers/` | Set A Need matrix, Set B safety and resource request |
+| 4. Demand paging | `paging/` | FIFO, LRU, Optimal, MFU, MRU, Second Chance, LFU |
+
+## CPU scheduling
+
+Enter the process count and, for Round Robin, the time quantum. Then enter the arrival time and first burst for each process. The priority programs also take a priority number on each process row. Smaller priority numbers run first.
+
+Each process waits two units for I/O between its first and randomly generated second CPU burst. The programs print a Gantt trace and the waiting and turnaround times. The preemptive SJF and priority traces show one dispatch per time unit.
+
+Round Robin practice input:
+
+```text
+3 2
+0 5
+1 3
+2 1
+```
+
+## Banker's algorithm
+
+Set A uses the matrices from the lab book. Enter `3 3 2` for Available.
+
+For Set B, enter the process and resource counts, Allocation matrix, Max matrix, Available vector, process number and request vector. Enter `-1` at the process prompt to check safety without making a request.
+
+```text
+5 3
+0 1 0
+2 0 0
+3 0 2
+2 1 1
+0 0 2
+7 5 3
+3 2 2
+9 0 2
+2 2 2
+4 3 3
+3 3 2
+1
+1 0 2
+```
+
+Expected result: the request is granted and the safe sequence is P1 P3 P4 P0 P2.
+
+## Page replacement
+
+Enter the number of memory frames, such as `3`. Each file uses the reference string from its set in the lab book. It prints the frames after each reference and the total number of faults. MFU and LFU count references since a page entered its current frame, with ties resolved by frame order.
