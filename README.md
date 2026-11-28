@@ -64,3 +64,7 @@ Expected result: the request is granted and the safe sequence is P1 P3 P4 P0 P2.
 ## Page replacement
 
 Enter the number of memory frames, such as `3`. Each file uses the reference string from its set in the lab book. It prints the frames after each reference and the total number of faults. MFU and LFU count references since a page entered its current frame, with ties resolved by the earliest load time. Second Chance gives a frame a second chance after a hit.
+
+## Disk scheduling — Assignment 6
+
+The `disk/` folder has FCFS and SSTF (Set A), SCAN and C-SCAN (Set B), and the FCFS/SSTF/SCAN/LOOK comparison (Set C). Compile each file separately. SSTF selects the higher cylinder on equal distances to match the PDF sample.
