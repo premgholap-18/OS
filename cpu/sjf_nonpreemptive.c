@@ -40,7 +40,7 @@ int main(void)
         }
     }
 
-    puts("\nGANTT CHART");
+    printf("\nGANTT CHART\n");
     while (completed < n) {
         int p = -1;
         for (int j = 0; j < n; j++) {
@@ -67,7 +67,7 @@ int main(void)
         }
     }
 
-    puts("\nProcess\tAT\tBT1\tI/O\tBT2\tCT\tWT\tTAT");
+    printf("\nProcess\tAT\tBT1\tI/O\tBT2\tCT\tWT\tTAT\n");
     for (int i = 0; i < n; i++) {
         tat[i] = ct[i] - at[i];
         wt[i] = tat[i] - bt[i];

@@ -16,7 +16,7 @@ int main(void)
     for (int j = 0; j < n; j++)
         frames[j] = -1;
 
-    puts("Page  Frames  Result");
+    printf("Page  Frames  Result\n");
     for (int i = 0; i < LENGTH; i++) {
         int slot = -1;
         for (int j = 0; j < n; j++)
@@ -54,7 +54,7 @@ int main(void)
             else
                 printf("%d ", frames[j]);
         }
-        puts(fault ? "Fault" : "Hit");
+        printf("%s\n", fault ? "Fault" : "Hit");
     }
 
     printf("Total page faults = %d\n", faults);

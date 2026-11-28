@@ -13,7 +13,7 @@ int main(void)
         if (scanf("%d", &available[j]) != 1 || available[j] < 0)
             return 1;
 
-    puts("Process  Allocation  Max     Need");
+    printf("Process  Allocation  Max     Need\n");
     for (int i = 0; i < 5; i++) {
         for (int j = 0; j < 3; j++)
             need[i][j] = max[i][j] - alloc[i][j];

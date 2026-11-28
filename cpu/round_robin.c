@@ -31,7 +31,7 @@ int main(void)
         remaining[i] = bt[i];
     }
 
-    puts("\nGANTT CHART");
+    printf("\nGANTT CHART\n");
     while (completed < n) {
         for (int i = 0; i < n; i++)
             if (at[i] == clock && !added[i]) {
@@ -67,7 +67,7 @@ int main(void)
         }
     }
 
-    puts("\nProcess\tAT\tBT1\tI/O\tBT2\tCT\tWT\tTAT");
+    printf("\nProcess\tAT\tBT1\tI/O\tBT2\tCT\tWT\tTAT\n");
     for (int i = 0; i < n; i++) {
         tat[i] = ct[i] - at[i];
         wt[i] = tat[i] - bt[i];

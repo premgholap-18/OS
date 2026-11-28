@@ -39,7 +39,7 @@ int safety(void)
     printf("Safe sequence:");
     for (int i = 0; i < n; i++)
         printf(" P%d", order[i]);
-    puts("");
+    printf("\n");
     return 1;
 }
 
@@ -57,13 +57,13 @@ void request_resources(void)
 
     for (int j = 0; j < m; j++) {
         if (request[j] < 0 || request[j] > need[process][j]) {
-            puts("Invalid request");
+            printf("Invalid request\n");
             return;
         }
     }
     for (int j = 0; j < m; j++) {
         if (request[j] > available[j]) {
-            puts("Process must wait for resources");
+            printf("Process must wait for resources\n");
             return;
         }
     }
@@ -75,14 +75,14 @@ void request_resources(void)
     }
 
     if (safety()) {
-        puts("Request granted");
+        printf("Request granted\n");
     } else {
         for (int j = 0; j < m; j++) {
             available[j] += request[j];
             allocation[process][j] -= request[j];
             need[process][j] += request[j];
         }
-        puts("Unsafe state. Request denied.");
+        printf("Unsafe state. Request denied.\n");
     }
 }
 
@@ -100,7 +100,7 @@ int find_need(void)
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < m; j++) {
             if (maximum[i][j] < allocation[i][j]) {
-                puts("Max must be at least Allocation.");
+                printf("Max must be at least Allocation.\n");
                 return 0;
             }
             need[i][j] = maximum[i][j] - allocation[i][j];
@@ -111,7 +111,7 @@ int find_need(void)
 
 void display_matrices(void)
 {
-    puts("Process  Allocation  Max  Need");
+    printf("Process  Allocation  Max  Need\n");
     for (int i = 0; i < n; i++) {
         printf("P%d       ", i);
         for (int j = 0; j < m; j++)
@@ -122,13 +122,13 @@ void display_matrices(void)
         printf("    ");
         for (int j = 0; j < m; j++)
             printf("%d ", need[i][j]);
-        puts("");
+        printf("\n");
     }
 
     printf("Available:");
     for (int j = 0; j < m; j++)
         printf(" %d", available[j]);
-    puts("");
+    printf("\n");
 }
 
 int main(void)
@@ -140,26 +140,26 @@ int main(void)
         return 1;
 
     do {
-        puts("\n1. Accept Allocation");
-        puts("2. Accept Max");
-        puts("3. Calculate Need");
-        puts("4. Accept Available");
-        puts("5. Display Matrices");
-        puts("6. Accept Request and Apply Banker's Algorithm");
-        puts("7. Exit");
+        printf("\n1. Accept Allocation\n");
+        printf("2. Accept Max\n");
+        printf("3. Calculate Need\n");
+        printf("4. Accept Available\n");
+        printf("5. Display Matrices\n");
+        printf("6. Accept Request and Apply Banker's Algorithm\n");
+        printf("7. Exit\n");
         printf("Enter choice: ");
         if (scanf("%d", &choice) != 1)
             return 1;
 
         switch (choice) {
         case 1:
-            puts("Enter Allocation matrix:");
+            printf("Enter Allocation matrix:\n");
             if (!read_matrix(allocation))
                 return 1;
             have_allocation = 1;
             break;
         case 2:
-            puts("Enter Max matrix:");
+            printf("Enter Max matrix:\n");
             if (!read_matrix(maximum))
                 return 1;
             have_max = 1;
@@ -175,13 +175,13 @@ int main(void)
         case 5:
         case 6:
             if (!have_allocation || !have_max || (choice != 3 && !have_available)) {
-                puts("Enter the required data first.");
+                printf("Enter the required data first.\n");
                 break;
             }
             if (!find_need())
                 break;
             if (choice == 3)
-                puts("Need calculated.");
+                printf("Need calculated.\n");
             else if (choice == 5)
                 display_matrices();
             else
@@ -190,7 +190,7 @@ int main(void)
         case 7:
             break;
         default:
-            puts("Invalid choice.");
+            printf("Invalid choice.\n");
         }
     } while (choice != 7);
 
