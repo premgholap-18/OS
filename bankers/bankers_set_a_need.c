@@ -1,3 +1,5 @@
+/* Bankers set a need: read input, apply the algorithm, and print the result. */
+
 #include <stdio.h>
 
 int main(void)

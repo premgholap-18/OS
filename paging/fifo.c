@@ -1,3 +1,5 @@
+/* Fifo: read input, apply the algorithm, and print the result. */
+
 #include <stdio.h>
 
 #define LENGTH 16
@@ -38,7 +40,6 @@ int main(void)
             frames[slot] = pages[i];
 
         }
-
 
         printf("%4d  ", pages[i]);
         for (int j = 0; j < n; j++) {

@@ -1,3 +1,5 @@
+/* Bankers set b request: read input, apply the algorithm, and print the result. */
+
 #include <stdio.h>
 
 #define MAX 10

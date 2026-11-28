@@ -1,89 +1,82 @@
 #include <stdio.h>
 #include <stdlib.h>
-
-#define MAX 50
-#define IO 2
+#include <time.h>
 
 int main(void)
 {
-    int n, time = 0, done = 0;
-    int arrival[MAX], first[MAX], second[MAX], left[MAX], ready[MAX];
-    int phase[MAX] = {0}, completion[MAX];
+    int n, clock = 0, completed = 0;
+    int pid[20], at[20], bt1[20], bt2[20], bt[20];
+    int ct[20], wt[20], tat[20];
     int quantum;
-    double total_wait = 0, total_turn = 0;
+    int remaining[20];
+    int queue[20], front = 0, rear = 0, added[20] = {0};
+    float wtavg = 0, tatavg = 0;
 
-    printf("Enter number of processes and quantum:\n");
-    if (scanf("%d", &n) != 1 || n < 1 || n > MAX)
+    srand((unsigned)time(NULL));
+    printf("Enter number of processes: ");
+    if (scanf("%d", &n) != 1 || n < 1 || n > 20)
         return 1;
+    printf("Enter time quantum: ");
     if (scanf("%d", &quantum) != 1 || quantum < 1)
         return 1;
-    printf("Enter arrival time and first burst for each process:\n");
+
     for (int i = 0; i < n; i++) {
-        if (scanf("%d%d", &arrival[i], &first[i]) != 2 || arrival[i] < 0 || first[i] < 1)
+        pid[i] = i + 1;
+        printf("Enter arrival time and first burst for P%d: ", pid[i]);
+        if (scanf("%d%d", &at[i], &bt1[i]) != 2 || at[i] < 0 || bt1[i] < 1)
             return 1;
-        ready[i] = arrival[i];
-        left[i] = first[i];
-        second[i] = rand() % 5 + 1;
+
+        bt2[i] = rand() % 6 + 1;
+        bt[i] = bt1[i] + 2 + bt2[i];
+        remaining[i] = bt[i];
     }
 
-    puts("Gantt chart (start-end process)");
-    int queue[MAX], front = 0, rear = 0;
-    int p = -1, requeue = -1, slice = 0, start = 0;
-
-    while (done < n) {
+    puts("\nGANTT CHART");
+    while (completed < n) {
         for (int i = 0; i < n; i++)
-            if (ready[i] == time)
-                queue[rear++ % MAX] = i;
-
-        if (requeue != -1) {
-            queue[rear++ % MAX] = requeue;
-            requeue = -1;
-        }
-
-        if (p == -1) {
-            if (front == rear) {
-                printf("%d-%d Idle\n", time, time + 1);
-                time++;
-                continue;
+            if (at[i] == clock && !added[i]) {
+                queue[rear++ % 20] = i;
+                added[i] = 1;
             }
-            p = queue[front++ % MAX];
-            slice = quantum;
-            start = time;
+
+        if (front == rear) {
+            printf("%d-%d Idle\n", clock, clock + 1);
+            clock++;
+            continue;
         }
 
-        left[p]--;
-        slice--;
-        time++;
+        int p = queue[front++ % 20];
+        int run = remaining[p] < quantum ? remaining[p] : quantum;
+        printf("%d-%d P%d\n", clock, clock + run, pid[p]);
 
-        if (left[p] == 0 || slice == 0) {
-            printf("%d-%d P%d\n", start, time, p + 1);
-            if (left[p] > 0)
-                requeue = p;
-            else if (left[p] == 0) {
-                if (phase[p] == 0) {
-                    phase[p] = 1;
-                    ready[p] = time + IO;
-                    left[p] = second[p];
-                } else {
-                    phase[p] = 2;
-                    completion[p] = time;
-                    done++;
+        /* Queue arrivals inside this slice in arrival order. */
+        for (int tick = clock + 1; tick <= clock + run; tick++)
+            for (int i = 0; i < n; i++)
+                if (at[i] == tick) {
+                    queue[rear++ % 20] = i;
+                    added[i] = 1;
                 }
-            }
-            p = -1;
+
+        clock += run;
+        remaining[p] -= run;
+        if (remaining[p] == 0) {
+            ct[p] = clock;
+            completed++;
+        } else {
+            queue[rear++ % 20] = p;
         }
     }
 
-    puts("Process  AT  CPU1  CPU2  CT  TAT  WT");
+    puts("\nProcess\tAT\tBT1\tI/O\tBT2\tCT\tWT\tTAT");
     for (int i = 0; i < n; i++) {
-        int turn = completion[i] - arrival[i];
-        int wait = turn - first[i] - second[i] - IO;
-        printf("P%d       %d   %d     %d     %d   %d    %d\n",
-               i + 1, arrival[i], first[i], second[i], completion[i], turn, wait);
-        total_wait += wait;
-        total_turn += turn;
+        tat[i] = ct[i] - at[i];
+        wt[i] = tat[i] - bt[i];
+        printf("P%d\t%d\t%d\t2\t%d\t%d\t%d\t%d\n",
+               pid[i], at[i], bt1[i], bt2[i], ct[i], wt[i], tat[i]);
+        wtavg += wt[i];
+        tatavg += tat[i];
     }
-    printf("Average waiting time: %.2f\n", total_wait / n);
-    printf("Average turnaround time: %.2f\n", total_turn / n);
+    printf("Average waiting time = %.2f\n", wtavg / n);
+    printf("Average turnaround time = %.2f\n", tatavg / n);
     return 0;
 }

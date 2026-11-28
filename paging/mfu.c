@@ -1,3 +1,5 @@
+/* Mfu: read input, apply the algorithm, and print the result. */
+
 #include <stdio.h>
 
 #define LENGTH 16

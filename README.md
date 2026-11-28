@@ -17,7 +17,9 @@ gcc -std=c11 -Wall -Wextra cpu/round_robin.c -o rr
 
 Enter the process count and, for Round Robin, the time quantum. Then enter the arrival time and first burst for each process. The priority programs also take a priority number on each process row. Smaller priority numbers run first.
 
-Each process waits two units for I/O between its first and randomly generated second CPU burst. The programs print a Gantt trace and the waiting and turnaround times. The preemptive SJF and priority traces show one dispatch per time unit.
+The CPU programs follow the notebook's combined-time model: `BT = BT1 + 2 + BT2`. The second burst is randomly generated from 1 to 6. The 2-unit I/O time is included in BT, so it does not create a separate blocked interval in this model.
+
+Each program prints a Gantt chart, a process table, and the average waiting and turnaround times. The SJF non-preemptive program uses bubble sort and checks which processes have arrived before choosing one. The preemptive SJF and priority traces show one dispatch per time unit.
 
 Round Robin practice input:
 
